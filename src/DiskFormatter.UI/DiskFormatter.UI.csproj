@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>DiskFormatter.UI</RootNamespace>
+    <AssemblyName>DiskFormatter.UI</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DiskFormatter.Core\DiskFormatter.Core.csproj" />
+    <ProjectReference Include="..\DiskFormatter.Infrastructure\DiskFormatter.Infrastructure.csproj" />
+    <ProjectReference Include="..\DiskFormatter.ElevatedHelper\DiskFormatter.ElevatedHelper.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
+  </ItemGroup>
+
+  <Target Name="CopyElevatedHelperToOutput" AfterTargets="Build">
+    <ItemGroup>
+      <_ElevatedHelperFiles Include="..\DiskFormatter.ElevatedHelper\bin\$(Configuration)\$(TargetFramework)\DiskFormatter.ElevatedHelper.exe*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ElevatedHelperFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

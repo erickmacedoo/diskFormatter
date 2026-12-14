@@ -1,0 +1,15 @@
+DiskFormatter — Termo Informativo de Privacidade e Segurança (LGPD)
+
+Antes de concluir a instalação, saiba como o aplicativo funciona:
+
+1. Operação 100% Offline:
+   O DiskFormatter não realiza conexões com a internet, não coleta telemetria e não envia informações de hardware ou uso para servidores externos.
+
+2. Minimização de Dados:
+   O programa lê apenas metadados técnicos necessários para identificar os discos conectados (nome do modelo, capacidade, espaço reservado, sistema de arquivos e rótulo). O conteúdo de arquivos pessoais nunca é acessado ou lido.
+
+3. Auditoria Local Anonimizada:
+   Registros de ações realizadas (renomeação de rótulo ou formatação) são gravados apenas localmente em %LocalAppData%\DiskFormatter\logs\audit.jsonl com identificadores mascarados. Você pode consultar e apagar todo o histórico a qualquer momento dentro da janela "Logs Locais".
+
+4. Segurança contra Formatação Acidental:
+   O disco onde o Sistema Operacional está instalado permanece bloqueado em modo somente leitura. Operações de escrita solicitam confirmação e elevação administrativa (UAC) apenas no momento da execução.

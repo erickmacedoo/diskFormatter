@@ -1,0 +1,64 @@
+# Build outputs
+bin/
+obj/
+out/
+publish/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# NuGet packages
+*.nupkg
+*.snupkg
+packages/
+
+# Test results & coverage
+TestResults/
+coverage/
+*.trx
+*.coverage
+
+# Security, secrets & signing certificates (never commit)
+.env
+.env.*
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.cer
+*.crt
+*.secrets
+secrets.json
+appsettings.*.local.json
+
+# SonarQube & static analysis caches
+.sonarqube/
+.scannerwork/
+sonar-project.properties.local
+
+# Installer artifacts
+installer/output/
+*.exe
+*.msi
+*.cab
+!installer/tools/*.exe
+
+# Local LGPD logs & temporary files (never commit runtime data)
+logs/
+*.jsonl
+*.log
+*.tmp
+*.bak
+*.db
+*.sqlite
+Thumbs.db
+.DS_Store
